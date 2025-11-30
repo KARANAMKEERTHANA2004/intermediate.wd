@@ -1,0 +1,530 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>BrightLine Digital — Online Business Solutions (Enhanced)</title>
+
+  <style>
+    :root{
+      --bg-start: #E9F6F4;
+      --bg-end: #F4FBF9;
+      --card: #ffffff;
+      --accent: #0B7A72;
+      --accent-2: #0F5960;
+      --muted: #556076;
+      --danger: #d75b5b;
+      --radius: 12px;
+      --max-width: 1100px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;font-family:Inter,system-ui,Arial,sans-serif;background:linear-gradient(180deg,var(--bg-start) 0%,var(--bg-end) 60%);color:#07121a;-webkit-font-smoothing:antialiased}
+
+    /* Layout container */
+    .wrap{max-width:var(--max-width);margin:28px auto;padding:20px;display:flex;flex-direction:column;gap:18px}
+
+    /* Header / Nav (Flexbox) */
+    header{display:flex;align-items:center;justify-content:space-between;gap:12px}
+    .brand{display:flex;align-items:center;gap:12px}
+    .logo{
+      width:56px;height:56px;border-radius:10px;background:linear-gradient(135deg,#10b981,#0891b2);display:grid;place-items:center;color:#fff;font-weight:700;font-size:18px;
+      box-shadow:0 8px 20px rgba(3,104,102,0.12)
+    }
+    nav ul{display:flex;gap:14px;list-style:none;padding:0;margin:0}
+    nav a{color:var(--accent-2);text-decoration:none;font-weight:600}
+    .cta{background:var(--accent);color:#fff;padding:10px 14px;border-radius:10px;border:none;cursor:pointer;font-weight:700}
+
+    /* Hero (CSS Grid) */
+    .hero{display:grid;grid-template-columns:1fr 360px;gap:20px;align-items:start}
+    @media (max-width:960px){ .hero{grid-template-columns:1fr} nav ul{display:none} }
+    .hero-left h1{margin:0;font-size:2rem;color:var(--accent)}
+    .lead{color:var(--muted);margin-top:8px;font-size:1rem}
+    .hero-card{background:var(--card);padding:18px;border-radius:var(--radius);box-shadow:0 12px 30px rgba(10,20,30,0.06)}
+
+    /* Sections (CSS Grid for services and testimonials) */
+    .section{margin:20px 0}
+    .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+    @media (max-width:920px){ .grid-3{grid-template-columns:1fr} }
+
+    .service{background:linear-gradient(180deg,#fff,#fbfeff);padding:14px;border-radius:10px;border:1px solid rgba(11,122,114,0.06)}
+    .service h3{margin:0;color:#0b4750}
+    .service p{color:var(--muted);margin-top:8px}
+
+    /* Pricing */
+    .pricing{display:flex;gap:14px}
+    @media (max-width:760px){ .pricing{flex-direction:column} }
+    .price-card{flex:1;background:var(--card);padding:14px;border-radius:10px;border:1px solid rgba(11,122,114,0.06)}
+    .price-card h4{margin:0 0 8px 0}
+
+    /* Testimonials */
+    .testimony{background:#fff;border-radius:10px;padding:12px;border:1px solid rgba(11,122,114,0.05)}
+
+    /* Contact area (Grid + Flexbox) */
+    .contact-grid{display:grid;grid-template-columns:1fr 360px;gap:18px;align-items:start}
+    @media (max-width:960px){ .contact-grid{grid-template-columns:1fr} }
+    form label{display:block;font-weight:700;margin-bottom:6px;color:#064a46}
+    input, textarea, select{width:100%;padding:10px;border-radius:8px;border:1px solid rgba(11,122,114,0.12);font-size:14px}
+    textarea{min-height:120px;resize:vertical}
+    .form-actions{display:flex;gap:8px;align-items:center;margin-top:10px;flex-wrap:wrap}
+
+    /* Inline messages (appear inside page) */
+    .inline-message{
+      display:none;
+      margin-top:12px;
+      padding:12px;
+      background:#DFF7F2;
+      border-left:4px solid var(--accent-2);
+      border-radius:8px;
+      color:#0b544f;
+    }
+    .inline-error{
+      display:none;
+      margin-top:12px;
+      padding:12px;
+      background:#FFEFEF;
+      border-left:4px solid var(--danger);
+      border-radius:8px;
+      color:#7a2b2b;
+    }
+
+    /* Submissions list */
+    .submissions {margin-top:12px}
+    .sub-item{padding:10px;border-radius:8px;border:1px solid rgba(11,122,114,0.06);margin-bottom:8px;background:#fff}
+
+    /* Project Planner (Dynamic To-Do) */
+    .planner{background:var(--card);padding:14px;border-radius:10px;border:1px solid rgba(11,122,114,0.06)}
+    .todo-input{display:flex;gap:8px}
+    .todo-input input{flex:1}
+    .todo-list{margin-top:12px;list-style:none;padding:0}
+    .todo-item{display:flex;align-items:center;gap:10px;padding:8px;border-radius:8px;border:1px solid rgba(11,122,114,0.04);margin-bottom:8px;background:#fbfffe}
+    .todo-item .title{flex:1}
+    .todo-item.done{opacity:0.6;text-decoration:line-through}
+    .todo-actions button{background:transparent;border:none;cursor:pointer;color:var(--accent-2);font-weight:700;padding:6px;border-radius:6px}
+    .todo-actions button.remove{color:var(--danger)}
+
+    footer{margin-top:20px;text-align:center;color:var(--muted);font-size:0.95rem}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <!-- Header -->
+    <header>
+      <div class="brand">
+        <div class="logo" aria-hidden="true">BL</div>
+        <div>
+          <div style="font-weight:700;color:#053f3b">BrightLine Digital</div>
+          <div style="font-size:0.9rem;color:var(--muted)">Online business solutions & e-commerce</div>
+        </div>
+      </div>
+
+      <nav aria-label="Main navigation">
+        <ul>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#pricing">Pricing</a></li>
+          <li><a href="#testimonials">Testimonials</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <button class="cta" id="getQuoteBtn">Get a Quote</button>
+    </header>
+
+    <!-- Hero -->
+    <section class="hero" aria-label="Hero section">
+      <div class="hero-left">
+        <h1>Grow your online business with clarity</h1>
+        <p class="lead">We build conversion-focused websites, online stores, and marketing automations so you can sell more and stress less.</p>
+
+        <div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap">
+          <button class="cta" id="startBtn">Start Project</button>
+          <button class="cta" id="learnMore" style="background:#ffffff;color:var(--accent);border:1px solid rgba(11,122,114,0.12)">Learn More</button>
+        </div>
+
+        <div style="margin-top:18px" class="hero-card" aria-hidden="false">
+          <strong>Why BrightLine?</strong>
+          <p style="margin:8px 0 0;color:var(--muted)">Small teams, fast delivery, measurable results. We focus on the essentials — product, pricing, and persuasive copy.</p>
+        </div>
+      </div>
+
+      <aside class="hero-right hero-card" aria-label="Quick contact">
+        <strong>Quick Contact</strong>
+        <p class="small" style="margin-top:6px;color:var(--muted)">Enter details and we’ll reply within 48 hours (simulated locally).</p>
+
+        <form id="quickForm" style="margin-top:10px" autocomplete="off">
+          <label for="qname">Name</label>
+          <input id="qname" name="qname" type="text" placeholder="Your name">
+
+          <label for="qemail" style="margin-top:8px">Email</label>
+          <input id="qemail" name="qemail" type="text" placeholder="you@example.com">
+
+          <div class="form-actions">
+            <button type="submit" class="btn">Send</button>
+            <button type="button" id="clearQuick" class="btn" style="background:#fff;color:var(--accent);border:1px solid rgba(11,122,114,0.12)">Clear</button>
+          </div>
+
+          <div id="quickMsg" class="inline-message" role="status" aria-live="polite"></div>
+        </form>
+      </aside>
+    </section>
+
+    <!-- Services -->
+    <section id="services" class="section">
+      <h2 style="margin:0 0 12px 0;color:var(--accent-2)">Our Services</h2>
+      <div class="grid-3">
+        <div class="service">
+          <h3>Website Design</h3>
+          <p>Conversion-focused landing pages and brand sites that load fast and look professional.</p>
+        </div>
+        <div class="service">
+          <h3>eCommerce Stores</h3>
+          <p>Shop setup, product listings, simple checkout flows and integrations with payment gateways.</p>
+        </div>
+        <div class="service">
+          <h3>Growth Marketing</h3>
+          <p>Email automations, funnels, and ad creatives to help you acquire and retain customers.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pricing -->
+    <section id="pricing" class="section">
+      <h2 style="margin:0 0 12px 0;color:var(--accent-2)">Pricing Plans</h2>
+      <div class="pricing" role="list">
+        <div class="price-card" role="listitem">
+          <h4>Starter</h4>
+          <p class="small">Ideal for small businesses getting online</p>
+          <p style="font-weight:700;margin-top:8px">₹15,000</p>
+          <ul style="margin-top:8px;color:var(--muted)"><li>1 page site</li><li>Basic SEO</li><li>Email support</li></ul>
+        </div>
+        <div class="price-card" role="listitem">
+          <h4>Business</h4>
+          <p class="small">Small stores & service businesses</p>
+          <p style="font-weight:700;margin-top:8px">₹35,000</p>
+          <ul style="margin-top:8px;color:var(--muted)"><li>Multi-page site</li><li>Payment setup</li><li>2 months support</li></ul>
+        </div>
+        <div class="price-card" role="listitem">
+          <h4>Growth</h4>
+          <p class="small">For scaling and conversions</p>
+          <p style="font-weight:700;margin-top:8px">Custom</p>
+          <ul style="margin-top:8px;color:var(--muted)"><li>Custom integrations</li><li>Marketing strategy</li><li>Dedicated support</li></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section id="testimonials" class="section">
+      <h2 style="margin:0 0 12px 0;color:var(--accent-2)">What Clients Say</h2>
+      <div class="grid-3">
+        <div class="testimony">
+          <strong>Riya, Founder</strong>
+          <p class="small" style="margin-top:6px;color:var(--muted)">"BrightLine launched our site in two weeks — conversions rose by 30%."</p>
+        </div>
+        <div class="testimony">
+          <strong>Amir, Store Owner</strong>
+          <p class="small" style="margin-top:6px;color:var(--muted)">"Setup was smooth and easy. Payments & shipping integrated quickly."</p>
+        </div>
+        <div class="testimony">
+          <strong>Sheela, Coach</strong>
+          <p class="small" style="margin-top:6px;color:var(--muted)">"Their email flows brought back many buyers — love the results."</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact + Project Planner (includes form validation + dynamic to-do) -->
+    <section id="contact" class="section" aria-label="Contact and project planner">
+      <h2 style="margin:0 0 12px 0;color:var(--accent-2)">Contact & Project Planner</h2>
+
+      <div class="contact-grid">
+        <!-- Contact Form (with validation) -->
+        <div class="hero-card" aria-labelledby="contact-form-title">
+          <h3 id="contact-form-title" style="margin-top:0">Submit a Project Request</h3>
+          <form id="contactForm" autocomplete="off" novalidate>
+            <label for="name">Full name</label>
+            <input id="name" name="name" type="text" placeholder="Asha Kumar" required>
+
+            <label for="email" style="margin-top:10px">Email</label>
+            <input id="email" name="email" type="email" placeholder="you@example.com" required>
+
+            <label for="project" style="margin-top:10px">Project brief</label>
+            <textarea id="project" name="project" placeholder="Describe your project"></textarea>
+
+            <label for="budget" style="margin-top:10px">Estimated budget</label>
+            <select id="budget" name="budget">
+              <option value="">Select</option>
+              <option>Under ₹20,000</option>
+              <option>₹20,000 – ₹50,000</option>
+              <option>₹50,000 – ₹1,00,000</option>
+              <option>₹1,00,000+</option>
+            </select>
+
+            <div class="form-actions">
+              <button type="submit" class="btn">Submit Request</button>
+              <button type="button" id="resetContact" class="btn" style="background:#fff;color:var(--accent);border:1px solid rgba(11,122,114,0.12)">Reset</button>
+            </div>
+
+            <!-- Inline success / error messages (appear inside the page) -->
+            <div id="contactSuccess" class="inline-message" role="status" aria-live="polite"></div>
+            <div id="contactError" class="inline-error" role="status" aria-live="polite"></div>
+          </form>
+
+          <!-- Submissions list (local only) -->
+          <div class="submissions" id="submissionsList" aria-live="polite" style="margin-top:12px"></div>
+        </div>
+
+        <!-- Right: Project Planner (dynamic to-do) -->
+        <aside class="planner" aria-labelledby="planner-title">
+          <h3 id="planner-title" style="margin-top:0">Project Planner (To-Do)</h3>
+          <p class="small" style="margin-top:4px;color:var(--muted)">Create tasks for the project — add, toggle done, remove. Changes are saved locally.</p>
+
+          <div class="todo-input" style="margin-top:10px">
+            <input id="taskInput" type="text" placeholder="Add a new task (e.g., Draft wireframes)" aria-label="New task">
+            <button id="addTaskBtn" class="btn" type="button">Add</button>
+          </div>
+
+          <ul id="todoList" class="todo-list" aria-live="polite" style="margin-top:12px">
+            <!-- dynamic items -->
+          </ul>
+
+          <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap">
+            <button id="clearCompleted" class="btn ghost" style="background:#fff;color:var(--accent);border:1px solid rgba(11,122,114,0.12)">Clear completed</button>
+            <button id="clearAll" class="btn remove" style="background:#fff;border:1px solid rgba(215,91,91,0.12);color:var(--danger)">Clear all</button>
+          </div>
+
+          <div id="plannerMsg" class="inline-message" style="display:none;margin-top:12px" role="status" aria-live="polite"></div>
+        </aside>
+      </div>
+    </section>
+
+    <footer>
+      © BrightLine Digital — Demo site • Local-only contact & planner storage
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      /********** Utility helpers **********/
+      function $(sel, ctx=document) { return ctx.querySelector(sel); }
+      function $all(sel, ctx=document) { return Array.from(ctx.querySelectorAll(sel)); }
+      function showInline(el, text, ms=4000) {
+        el.style.display = 'block';
+        el.textContent = text;
+        if (ms) setTimeout(()=>{ el.style.display = 'none'; }, ms);
+      }
+      function validateEmail(email) {
+        // conservative email regex
+        return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+      }
+
+      /********** Quick Contact (hero) **********/
+      const quickForm = $('#quickForm');
+      const quickMsg = $('#quickMsg');
+      const clearQuick = $('#clearQuick');
+
+      quickForm.addEventListener('submit', function(e){
+        e.preventDefault();
+        const name = $('#qname').value.trim();
+        const email = $('#qemail').value.trim();
+        if (!name || !email) { showInline(quickMsg, 'Please enter name and email.'); return; }
+        if (!validateEmail(email)) { showInline(quickMsg, 'Please enter a valid email.'); return; }
+        showInline(quickMsg, `Thanks, ${name}! We received your quick request.` , 3500);
+        quickForm.reset();
+      });
+      clearQuick.addEventListener('click', ()=> quickForm.reset());
+
+      /********** Get Quote CTA (shows inline message and scrolls) **********/
+      $('#getQuoteBtn').addEventListener('click', () => {
+        const heroCard = document.querySelector('.hero-card');
+        const temp = document.createElement('div');
+        temp.className = 'inline-message';
+        temp.style.display = 'block';
+        temp.textContent = 'Thanks for your interest — please use the Contact form to submit a project request.';
+        heroCard.parentNode.insertBefore(temp, heroCard.nextSibling);
+        setTimeout(()=>{ temp.remove(); }, 5000);
+        document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+      });
+
+      /********** Contact Form (validation + local storage) **********/
+      const contactForm = $('#contactForm');
+      const contactSuccess = $('#contactSuccess');
+      const contactError = $('#contactError');
+      const resetContact = $('#resetContact');
+      const submissionsList = $('#submissionsList');
+      const STORAGE_KEY = 'brightline_contacts_v2';
+
+      function loadSubmissions() {
+        try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); }
+        catch(e){ return []; }
+      }
+      function saveSubmissions(list) { localStorage.setItem(STORAGE_KEY, JSON.stringify(list)); }
+      function renderSubmissions() {
+        const list = loadSubmissions();
+        if (!list.length) {
+          submissionsList.innerHTML = '<div class="small" style="color:var(--muted)">No requests yet.</div>';
+          return;
+        }
+        submissionsList.innerHTML = '';
+        list.slice().reverse().forEach(s => {
+          const div = document.createElement('div');
+          div.className = 'sub-item';
+          div.innerHTML = `<strong>${escapeHtml(s.name)}</strong> • <span class="small" style="color:var(--muted)">${escapeHtml(s.email)}</span>
+            <div style="margin-top:6px;color:var(--muted)">${escapeHtml(s.project || 'No project details')}</div>
+            <div style="margin-top:8px;font-size:0.85rem;color:var(--muted)">Budget: ${escapeHtml(s.budget || 'Not specified')}</div>`;
+          submissionsList.appendChild(div);
+        });
+      }
+      function escapeHtml(str) {
+        return String(str).replace(/[&<>"']/g, function (m) { return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]); });
+      }
+
+      contactForm.addEventListener('submit', function(e){
+        e.preventDefault();
+        contactSuccess.style.display = 'none';
+        contactError.style.display = 'none';
+
+        const name = $('#name').value.trim();
+        const email = $('#email').value.trim();
+        const project = $('#project').value.trim();
+        const budget = $('#budget').value;
+
+        // Validation per task: required fields + correct email format
+        if (!name || !email) {
+          showInline(contactError, 'Please provide your name and email.');
+          return;
+        }
+        if (!validateEmail(email)) {
+          showInline(contactError, 'Please enter a valid email address (e.g., you@domain.com).');
+          return;
+        }
+
+        // store locally (demo)
+        const submissions = loadSubmissions();
+        submissions.push({ id: Date.now(), name, email, project, budget, createdAt: new Date().toISOString() });
+        saveSubmissions(submissions);
+        renderSubmissions();
+
+        showInline(contactSuccess, `Thanks ${name}! Your request has been saved locally. We will follow up soon.`, 5000);
+        contactForm.reset();
+      });
+
+      resetContact.addEventListener('click', () => {
+        contactForm.reset();
+        contactSuccess.style.display = 'none';
+        contactError.style.display = 'none';
+      });
+
+      // initial render
+      renderSubmissions();
+
+      /********** Project Planner (dynamic To-Do list with local storage) **********/
+      const TASK_KEY = 'brightline_tasks_v1';
+      const taskInput = $('#taskInput');
+      const addTaskBtn = $('#addTaskBtn');
+      const todoList = $('#todoList');
+      const plannerMsg = $('#plannerMsg');
+      const clearCompleted = $('#clearCompleted');
+      const clearAll = $('#clearAll');
+
+      function loadTasks(){ try { return JSON.parse(localStorage.getItem(TASK_KEY) || '[]'); } catch(e){ return []; } }
+      function saveTasks(list){ localStorage.setItem(TASK_KEY, JSON.stringify(list)); }
+
+      function renderTasks(){
+        const tasks = loadTasks();
+        todoList.innerHTML = '';
+        if (!tasks.length) {
+          todoList.innerHTML = '<div class="small" style="color:var(--muted)">No tasks yet. Add one above.</div>';
+          return;
+        }
+        tasks.forEach((t, idx) => {
+          const li = document.createElement('li');
+          li.className = 'todo-item' + (t.done ? ' done' : '');
+          li.dataset.idx = idx;
+
+          const cb = document.createElement('input');
+          cb.type = 'checkbox';
+          cb.checked = !!t.done;
+          cb.addEventListener('change', ()=> toggleTask(idx));
+
+          const title = document.createElement('div');
+          title.className = 'title';
+          title.textContent = t.text;
+
+          const actions = document.createElement('div');
+          actions.className = 'todo-actions';
+          const removeBtn = document.createElement('button');
+          removeBtn.className = 'remove';
+          removeBtn.type = 'button';
+          removeBtn.textContent = 'Remove';
+          removeBtn.addEventListener('click', ()=> removeTask(idx));
+
+          actions.appendChild(removeBtn);
+
+          li.appendChild(cb);
+          li.appendChild(title);
+          li.appendChild(actions);
+
+          todoList.appendChild(li);
+        });
+      }
+
+      function addTask(text) {
+        if (!text || !text.trim()) { showInline(plannerMsg, 'Please enter a task.', 2500); return; }
+        const tasks = loadTasks();
+        tasks.push({ text: text.trim(), done: false, createdAt: Date.now() });
+        saveTasks(tasks);
+        renderTasks();
+        taskInput.value = '';
+        showInline(plannerMsg, 'Task added.', 2000);
+      }
+
+      function toggleTask(idx) {
+        const tasks = loadTasks();
+        if (!tasks[idx]) return;
+        tasks[idx].done = !tasks[idx].done;
+        saveTasks(tasks);
+        renderTasks();
+      }
+
+      function removeTask(idx) {
+        const tasks = loadTasks();
+        tasks.splice(idx,1);
+        saveTasks(tasks);
+        renderTasks();
+        showInline(plannerMsg, 'Task removed.', 1800);
+      }
+
+      addTaskBtn.addEventListener('click', ()=> addTask(taskInput.value));
+      taskInput.addEventListener('keydown', (e)=> { if (e.key === 'Enter') { e.preventDefault(); addTask(taskInput.value); } });
+
+      clearCompleted.addEventListener('click', () => {
+        let tasks = loadTasks();
+        tasks = tasks.filter(t => !t.done);
+        saveTasks(tasks);
+        renderTasks();
+        showInline(plannerMsg, 'Completed tasks cleared.', 2000);
+      });
+
+      clearAll.addEventListener('click', () => {
+        if (!confirm('Clear all tasks? This cannot be undone.')) return;
+        saveTasks([]);
+        renderTasks();
+        showInline(plannerMsg, 'All tasks cleared.', 2000);
+      });
+
+      // initial render
+      renderTasks();
+
+      /********** Accessibility & small helpers **********/
+      // Smooth scroll for nav anchors
+      document.querySelectorAll('a[href^="#"]').forEach(a => {
+        a.addEventListener('click', (e) => {
+          e.preventDefault();
+          const id = a.getAttribute('href').slice(1);
+          const el = document.getElementById(id);
+          if (el) el.scrollIntoView({ behavior: 'smooth' });
+        });
+      });
+
+    })();
+  </script>
+</body>
+</html>
